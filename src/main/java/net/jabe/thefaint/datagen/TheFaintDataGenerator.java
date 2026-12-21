@@ -1,8 +1,9 @@
 package net.jabe.thefaint.datagen;
 
 import net.jabe.thefaint.datagen.biome.TheFaintBiomeGenerator;
+import net.jabe.thefaint.datagen.model.TheFaintModelProvider;
+import net.jabe.thefaint.datagen.language.TheFaintLanguageProvider;
 import net.jabe.thefaint.datagen.world.TheFaintDimensionGenerator;
-import net.jabe.thefaint.world.TheFaintBiome;
 import net.minecraft.core.RegistrySetBuilder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.DataGenerator;
@@ -38,5 +39,10 @@ public class TheFaintDataGenerator {
                         Set.of(MODID)
                 )
         );
+
+        event.createProvider(outputL ->
+                new TheFaintModelProvider(outputL, MODID));
+        event.createProvider(outputL ->
+                new TheFaintLanguageProvider(outputL, MODID));
     }
 }
