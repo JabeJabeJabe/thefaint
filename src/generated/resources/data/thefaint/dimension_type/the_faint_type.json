@@ -16,7 +16,10 @@
         "translate": "block.minecraft.bed.no_sleep"
       }
     },
-    "minecraft:visual/star_brightness": 0.6
+    "minecraft:visual/fog_color": "#000000",
+    "minecraft:visual/sky_color": "#0a0019",
+    "minecraft:visual/star_brightness": 0.6,
+    "neoforge:custom_skybox": "thefaint:skybox_renderer"
   },
   "coordinate_scale": 1.0,
   "has_ceiling": false,
