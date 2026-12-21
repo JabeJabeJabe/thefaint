@@ -1,0 +1,39 @@
+package net.jabe.thefaint.datagen;
+
+import net.jabe.thefaint.datagen.world.TheFaintDimensionGenerator;
+import net.minecraft.core.RegistrySetBuilder;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.data.DataGenerator;
+import net.minecraft.data.PackOutput;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.common.data.DatapackBuiltinEntriesProvider;
+import net.neoforged.neoforge.data.event.GatherDataEvent;
+
+import java.util.Set;
+
+import static net.jabe.thefaint.TheFaint.MODID;
+
+@EventBusSubscriber(modid = MODID)
+public class TheFaintDataGenerator {
+    public static final RegistrySetBuilder registrySetBuilder = new RegistrySetBuilder()
+            .add(Registries.DIMENSION_TYPE, TheFaintDimensionGenerator::bootstrapType)
+            .add(Registries.LEVEL_STEM, TheFaintDimensionGenerator::bootstrapStem);
+
+    @SubscribeEvent
+    public static void generate(GatherDataEvent.Client event) {
+        DataGenerator generator = event.getGenerator();
+        PackOutput output = event.getGenerator().getPackOutput();
+
+        generator.addProvider(
+                true,
+                DatapackBuiltinEntriesProvider.forWorldLayer(
+                        output,
+                        "The Faint world registries",
+                        event.getWorldLookupProvider(),
+                        registrySetBuilder,
+                        Set.of(MODID)
+                )
+        );
+    }
+}
