@@ -1,5 +1,6 @@
 package net.jabe.thefaint.datagen.world;
 
+import net.jabe.thefaint.world.TheFaintBiome;
 import net.jabe.thefaint.world.TheFaintDimension;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.HolderSet;
@@ -67,7 +68,7 @@ public class TheFaintDimensionGenerator {
                         new FlatLevelSource(
                                 new FlatLevelGeneratorSettings(
                                         Optional.empty(),
-                                        context.lookup(Registries.BIOME).getOrThrow(Biomes.THE_VOID),
+                                        context.lookup(Registries.BIOME).getOrThrow(TheFaintBiome.THE_FAINT),
                                         List.of()
                                 )
                         )

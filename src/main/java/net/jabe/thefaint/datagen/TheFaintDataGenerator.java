@@ -1,6 +1,8 @@
 package net.jabe.thefaint.datagen;
 
+import net.jabe.thefaint.datagen.biome.TheFaintBiomeGenerator;
 import net.jabe.thefaint.datagen.world.TheFaintDimensionGenerator;
+import net.jabe.thefaint.world.TheFaintBiome;
 import net.minecraft.core.RegistrySetBuilder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.DataGenerator;
@@ -18,7 +20,8 @@ import static net.jabe.thefaint.TheFaint.MODID;
 public class TheFaintDataGenerator {
     public static final RegistrySetBuilder registrySetBuilder = new RegistrySetBuilder()
             .add(Registries.DIMENSION_TYPE, TheFaintDimensionGenerator::bootstrapType)
-            .add(Registries.LEVEL_STEM, TheFaintDimensionGenerator::bootstrapStem);
+            .add(Registries.LEVEL_STEM, TheFaintDimensionGenerator::bootstrapStem)
+            .add(Registries.BIOME, TheFaintBiomeGenerator::bootstrap);
 
     @SubscribeEvent
     public static void generate(GatherDataEvent.Client event) {
