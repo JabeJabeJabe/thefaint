@@ -1,6 +1,7 @@
 {
   "biome.thefaint.the_faint": "The Faint",
   "dimension.thefaint.the_faint": "The Faint",
+  "entity.thefaint.faint_seam": "Faint Seam",
   "item.thefaint.faint_needle": "Faint Needle",
   "item.thefaint.faint_thread": "Faint Thread",
   "item.thefaint.seam_ripper": "Seam Ripper",
