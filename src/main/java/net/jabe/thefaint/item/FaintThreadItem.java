@@ -31,7 +31,7 @@ public class FaintThreadItem extends Item {
 
         if (!level.dimensionTypeRegistration().is(THE_FAINT_TYPE)) {
             //using thread outside the Faint
-            //return InteractionResult.FAIL; //todo uncomment when tp works
+            return InteractionResult.FAIL;
         }
 
         if (!player.getItemInHand(hand).has(TheFaintDataComponents.SEAM_LINK_ID)) {

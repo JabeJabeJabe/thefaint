@@ -41,7 +41,7 @@ public class FaintSeamData extends SavedData {
     }
 
     public SeamLink.LINK_FINISH_PENDING_RESULT finishPendingLink(UUID linkId, SeamEnd backward) {
-        Optional<SeamLink> linkOpt = find(linkId);
+        Optional<SeamLink> linkOpt = findLink(linkId);
         if (linkOpt.isEmpty()) {
             return SeamLink.LINK_FINISH_PENDING_RESULT.MISSING_REGISTRY;
         }
@@ -54,8 +54,7 @@ public class FaintSeamData extends SavedData {
         return SeamLink.LINK_FINISH_PENDING_RESULT.ALREADY_FINISHED;
     }
 
-    public Optional<SeamLink> find(UUID id) {
-        return Optional.ofNullable(seamLinksMap.get(id));
+    public Optional<SeamLink> findLink(UUID linkId) {
+        return Optional.ofNullable(seamLinksMap.get(linkId));
     }
-
 }

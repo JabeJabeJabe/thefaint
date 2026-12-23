@@ -1,21 +1,32 @@
 package net.jabe.thefaint.entity;
 
+import net.jabe.thefaint.world.FaintSeamData;
+import net.jabe.thefaint.world.SeamEnd;
+import net.jabe.thefaint.world.SeamLink;
+import net.jabe.thefaint.world.TheFaintDimension;
 import net.minecraft.core.UUIDUtil;
 import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.material.PushReaction;
+import net.minecraft.world.level.portal.TeleportTransition;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.Vec3;
 
+import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 
 public class FaintSeam extends Entity {
     private UUID linkId;
+    private static final SeamEnd DEFAULT_ARRIVAL_DESTINATION = new SeamEnd(TheFaintDimension.LEVEL, new Vec3(0, 128, 0));
 
     public FaintSeam(EntityType<?> type, Level level) {
         super(type, level);
@@ -50,5 +61,76 @@ public class FaintSeam extends Entity {
         seam.linkId = linkId;
         seam.setPos(position);
         level.addFreshEntity(seam);
+    }
+
+    private TYPE getSeamDirection(SeamLink link, SeamEnd thisEnd) {
+        if (thisEnd.equals(link.forward())) { return TYPE.FORWARD; }
+        if (link.backwardOpt().equals(Optional.of(thisEnd))) return TYPE.BACKWARD;
+        return TYPE.NEITHER;
+    }
+
+    private Optional<SeamEnd> getTeleportDestination(SeamLink link, UUID playerUUID) {
+        SeamEnd thisEnd = new SeamEnd(level().dimension(), position());
+        TYPE type = getSeamDirection(link, thisEnd);
+        switch (type) {
+            case FORWARD -> {
+                if (link.creator().equals(playerUUID) && link.backwardOpt().isEmpty()) {
+                    return Optional.of(DEFAULT_ARRIVAL_DESTINATION);
+                }
+                return link.backwardOpt();
+            }
+            case BACKWARD -> {
+                return Optional.of(link.forward());
+            }
+            case NEITHER -> {
+                return Optional.empty(); //a
+            }
+            default -> {
+                return Optional.empty();
+            }
+        }
+    }
+
+    @Override
+    public void tick() {
+        super.tick();
+        if (level() instanceof ServerLevel serverLevel) {
+
+            List<ServerPlayer> serverPlayers = serverLevel.getEntitiesOfClass(ServerPlayer.class, getBoundingBox());
+            if (serverPlayers.isEmpty()) return;
+            MinecraftServer server = level().getServer();
+            FaintSeamData data = FaintSeamData.get(level().getServer());
+            Optional<SeamLink> linkOpt = data.findLink(linkId);
+
+            if (linkOpt.isEmpty()) return;
+
+            SeamLink link = linkOpt.get();
+
+            for (Player player : serverPlayers) {
+                if (!player.isAlive()) continue;
+                if (player.isOnPortalCooldown()) {
+                    player.setPortalCooldown();
+                    continue;
+                }
+
+                Optional<SeamEnd> teleportDestinationOpt = getTeleportDestination(link, player.getUUID());
+                if (teleportDestinationOpt.isEmpty()) continue;
+                SeamEnd teleportDestination = teleportDestinationOpt.get();
+
+                ServerLevel destinationServerLevel = server.getLevel(teleportDestination.dimension());
+                if (destinationServerLevel == null) break;
+
+                player.resetFallDistance();
+                player.setPortalCooldown();
+                player.teleport(new TeleportTransition(destinationServerLevel,
+                        teleportDestination.position(), Vec3.ZERO, player.getYRot(), player.getXRot(), TeleportTransition.DO_NOTHING));
+            }
+        }
+    }
+
+    private enum TYPE {
+        FORWARD,
+        BACKWARD,
+        NEITHER
     }
 }
