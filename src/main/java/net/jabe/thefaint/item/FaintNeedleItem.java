@@ -15,10 +15,9 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ItemUseAnimation;
 import net.minecraft.world.item.ItemUtils;
-import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.Vec3;
 
-import java.util.Optional;
 
 public class FaintNeedleItem extends Item {
     public FaintNeedleItem(Properties properties) {
@@ -42,14 +41,16 @@ public class FaintNeedleItem extends Item {
 
     @Override
     public ItemStack finishUsingItem(ItemStack itemStack, Level level, LivingEntity entity) {
-        if (!(level instanceof ServerLevel serverLevel) || !(entity instanceof Player)) return itemStack;
+        if (!(level instanceof ServerLevel serverLevel) || !(entity instanceof Player player)) return itemStack;
 
-        SeamEnd forward = new SeamEnd(level.dimension(), entity.position().add(0d, 0.3d, 0d));
+        Vec3 spawnPosition = SeamEnd.getSpawnPosition(player);
+
+        SeamEnd forward = new SeamEnd(level.dimension(), spawnPosition);
         FaintSeamData data = FaintSeamData.get(serverLevel.getServer());
         SeamLink seamLink = data.createPendingLink(entity.getUUID(), forward);
 
         FaintSeam seam = new FaintSeam(TheFaintEntities.FAINT_SEAM.get(), serverLevel);
-        seam.setPos(entity.position().add(0d, 0.3d, 0d));
+        seam.setPos(spawnPosition);
         serverLevel.addFreshEntity(seam);
 
         ItemStack thread = TheFaintItems.FAINT_THREAD.toStack();

@@ -13,7 +13,7 @@ public class TheFaintItems {
     public static final DeferredItem<Item> FAINT_NEEDLE = ITEMS.registerItem("faint_needle", FaintNeedleItem::new,
             p -> p.stacksTo(1).rarity(Rarity.EPIC));
     public static final DeferredItem<Item> FAINT_THREAD = ITEMS.registerItem("faint_thread", FaintThreadItem::new,
-            p -> p.stacksTo(1).rarity(Rarity.EPIC));
+            p -> p.rarity(Rarity.EPIC)); //removed .stacksTo(1) to leave the possibility of a weird-to-think-of recipe in the future that uses multiple thread to craft
     public static final DeferredItem<Item> SEAM_RIPPER = ITEMS.registerItem("seam_ripper", SeamRipperItem::new,
             p -> p.stacksTo(1));
 

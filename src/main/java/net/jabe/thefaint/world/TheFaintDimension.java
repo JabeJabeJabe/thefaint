@@ -11,7 +11,7 @@ import static net.jabe.thefaint.TheFaint.MODID;
 
 public class TheFaintDimension {
     private static final Identifier THE_FAINT = Identifier.fromNamespaceAndPath(MODID, "the_faint");
-    private static final Identifier THE_FAINT_TYPE = Identifier.fromNamespaceAndPath(MODID, "the_faint_type");
+    public static final Identifier THE_FAINT_TYPE = Identifier.fromNamespaceAndPath(MODID, "the_faint_type");
     public static final Identifier SKYBOX_RENDERER = Identifier.fromNamespaceAndPath(MODID, "skybox_renderer");
 
     public static final ResourceKey<DimensionType> DIMENSION_TYPE = ResourceKey.create(Registries.DIMENSION_TYPE, THE_FAINT_TYPE);

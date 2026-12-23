@@ -15,4 +15,14 @@ public record SeamLink(UUID id, SeamEnd forward, Optional<SeamEnd> backwardOpt, 
                     SeamEnd.CODEC.optionalFieldOf("backward").forGetter(SeamLink::backwardOpt),
                     UUIDUtil.CODEC.fieldOf("creator").forGetter(SeamLink::creator)
             ).apply(i, SeamLink::new));
+
+    public boolean isPending() {
+        return this.backwardOpt.isEmpty();
+    }
+
+    public enum LINK_FINISH_PENDING_RESULT {
+        SUCCESS, //everything as expected
+        MISSING_REGISTRY, //forward link destroyed (in which case shouldn't get here)
+        ALREADY_FINISHED //used in creative, so thread not consumed
+    }
 }

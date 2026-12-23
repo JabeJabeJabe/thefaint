@@ -32,12 +32,26 @@ public class FaintSeamData extends SavedData {
         return server.getDataStorage().computeIfAbsent(TYPE);
     }
 
-    public SeamLink createPendingLink(UUID creator, SeamEnd forward) {
+    public SeamLink createPendingLink(UUID creatorId, SeamEnd forward) {
         UUID id = UUID.randomUUID();
-        SeamLink link = new SeamLink(id, forward, Optional.empty(), creator);
+        SeamLink link = new SeamLink(id, forward, Optional.empty(), creatorId);
         seamLinksMap.put(id, link);
         setDirty();
         return link;
+    }
+
+    public SeamLink.LINK_FINISH_PENDING_RESULT finishPendingLink(UUID linkId, SeamEnd backward) {
+        Optional<SeamLink> linkOpt = find(linkId);
+        if (linkOpt.isEmpty()) {
+            return SeamLink.LINK_FINISH_PENDING_RESULT.MISSING_REGISTRY;
+        }
+        SeamLink oldLink = linkOpt.get();
+        if (oldLink.isPending()) {
+            seamLinksMap.put(linkId, new SeamLink(oldLink.id(), oldLink.forward(), Optional.of(backward), oldLink.creator()));
+            setDirty();
+            return SeamLink.LINK_FINISH_PENDING_RESULT.SUCCESS;
+        }
+        return SeamLink.LINK_FINISH_PENDING_RESULT.ALREADY_FINISHED;
     }
 
     public Optional<SeamLink> find(UUID id) {
