@@ -45,13 +45,11 @@ public class FaintNeedleItem extends Item {
 
         Vec3 spawnPosition = SeamEnd.getSpawnPosition(player);
 
-        SeamEnd forward = new SeamEnd(level.dimension(), spawnPosition);
         FaintSeamData data = FaintSeamData.get(serverLevel.getServer());
+        SeamEnd forward = new SeamEnd(level.dimension(), spawnPosition);
         SeamLink seamLink = data.createPendingLink(entity.getUUID(), forward);
 
-        FaintSeam seam = new FaintSeam(TheFaintEntities.FAINT_SEAM.get(), serverLevel);
-        seam.setPos(spawnPosition);
-        serverLevel.addFreshEntity(seam);
+        FaintSeam.spawn(serverLevel, spawnPosition, seamLink.id());
 
         ItemStack thread = TheFaintItems.FAINT_THREAD.toStack();
         thread.set(TheFaintDataComponents.SEAM_LINK_ID, seamLink.id());

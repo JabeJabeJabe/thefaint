@@ -17,6 +17,8 @@ import net.minecraft.world.item.ItemUtils;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 
+import java.util.UUID;
+
 import static net.jabe.thefaint.world.TheFaintDimension.THE_FAINT_TYPE;
 
 public class FaintThreadItem extends Item {
@@ -58,7 +60,9 @@ public class FaintThreadItem extends Item {
 
         SeamEnd backward = new SeamEnd(level.dimension(), spawnPosition);
         FaintSeamData data = FaintSeamData.get(serverLevel.getServer());
-        switch (data.finishPendingLink(itemStack.get(TheFaintDataComponents.SEAM_LINK_ID), backward)) {
+        UUID linkId = itemStack.get(TheFaintDataComponents.SEAM_LINK_ID);
+
+        switch (data.finishPendingLink(linkId, backward)) {
             case MISSING_REGISTRY -> {
                 return itemStack; //forward seam ripped, should have been tpd and never get here
             }
@@ -66,9 +70,7 @@ public class FaintThreadItem extends Item {
                 return itemStack; //used in creative
             }
             case SUCCESS -> {
-                FaintSeam seam = new FaintSeam(TheFaintEntities.FAINT_SEAM.get(), serverLevel);
-                seam.setPos(spawnPosition);
-                serverLevel.addFreshEntity(seam);
+                FaintSeam.spawn(serverLevel, spawnPosition, linkId);
 
                 itemStack.consume(1, player);
                 return itemStack;
