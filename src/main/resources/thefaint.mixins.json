@@ -3,6 +3,7 @@
   "package": "net.jabe.thefaint.mixin",
   "compatibilityLevel": "JAVA_25",
   "mixins": [],
+  "client": ["LocalPlayerMixin"],
   "injectors": {
     "defaultRequire": 1
   },
