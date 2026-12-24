@@ -17,4 +17,8 @@ public class TheFaintDimension {
     public static final ResourceKey<DimensionType> DIMENSION_TYPE = ResourceKey.create(Registries.DIMENSION_TYPE, THE_FAINT_TYPE);
     public static final ResourceKey<LevelStem> LEVEL_STEM = ResourceKey.create(Registries.LEVEL_STEM, THE_FAINT);
     public static final ResourceKey<Level> LEVEL = ResourceKey.create(Registries.DIMENSION, THE_FAINT);
+
+    public static boolean isInTheFaint(Level level) {
+        return level.dimension().equals(LEVEL);
+    }
 }

@@ -19,7 +19,7 @@ public class LocalPlayerMixin {
     )
     private boolean isInTheFaint(boolean original) {
         LocalPlayer player = (LocalPlayer) (Object) this;
-        return original || player.level().dimension().equals(TheFaintDimension.LEVEL);
+        return original || TheFaintDimension.isInTheFaint(player.level());
     }
 
 }
