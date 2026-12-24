@@ -8,6 +8,7 @@ import org.spongepowered.asm.mixin.injection.At;
 
 @Mixin(LocalPlayer.class)
 public class LocalPlayerMixin {
+    private static final float THE_FAINT_VERTICAL_FLYING_SPEED_MULT = 2;
 
     @ModifyExpressionValue(
             method = "aiStep",
@@ -22,4 +23,19 @@ public class LocalPlayerMixin {
         return original || TheFaintDimension.isInTheFaint(player.level());
     }
 
+    @ModifyExpressionValue(
+            method = "aiStep",
+            at = @At(
+                    value = "INVOKE",
+                    target = "Lnet/minecraft/world/entity/player/Abilities;getFlyingSpeed()F"
+            )
+    )
+    private float verticalFlyingTheFaint(float original) {
+        LocalPlayer player = (LocalPlayer) (Object) this;
+        if (TheFaintDimension.isInTheFaint(player.level())) {
+            return original * THE_FAINT_VERTICAL_FLYING_SPEED_MULT;
+        } else {
+            return original;
+        }
+    }
 }
