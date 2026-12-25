@@ -1,5 +1,6 @@
 package net.jabe.thefaint.event;
 
+import net.jabe.thefaint.attachments.Tangibility;
 import net.jabe.thefaint.world.TheFaintDimension;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
@@ -11,6 +12,7 @@ import net.neoforged.neoforge.common.NeoForgeMod;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 
 import static net.jabe.thefaint.TheFaint.MODID;
+import static net.jabe.thefaint.attachments.TangibilityAttachment.TANGIBILITY;
 
 @EventBusSubscriber(modid = MODID)
 public class TheFaintFlightEvents {
@@ -38,6 +40,7 @@ public class TheFaintFlightEvents {
     @SubscribeEvent
     public static void onLoggedIn(PlayerEvent.PlayerLoggedInEvent event) {
         updateFlight(event.getEntity());
+//        event.getEntity().setData(TANGIBILITY.get(), new Tangibility(6767, 12345));
     }
 
     @SubscribeEvent

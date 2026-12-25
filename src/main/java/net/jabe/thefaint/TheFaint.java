@@ -31,6 +31,7 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
+import static net.jabe.thefaint.attachments.TangibilityAttachment.ATTACHMENT_TYPES;
 import static net.jabe.thefaint.components.TheFaintDataComponents.COMPONENTS;
 import static net.jabe.thefaint.entity.TheFaintEntities.ENTITY_TYPES;
 import static net.jabe.thefaint.item.TheFaintItems.*;
@@ -80,6 +81,8 @@ public class TheFaint {
         ENTITY_TYPES.register(modEventBus);
 
         COMPONENTS.register(modEventBus);
+
+        ATTACHMENT_TYPES.register(modEventBus);
 
         // Register ourselves for server and other game events we are interested in.
         // Note that this is necessary if and only if we want *this* class (TheFaint) to respond directly to events.
