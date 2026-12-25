@@ -8,7 +8,7 @@ import net.neoforged.neoforge.registries.NeoForgeRegistries;
 import static net.jabe.thefaint.TheFaint.MODID;
 import static net.jabe.thefaint.attachments.Tangibility.*;
 
-public class TangibilityAttachment {
+public class TheFaintAttachments {
     public static final DeferredRegister<AttachmentType<?>> ATTACHMENT_TYPES = DeferredRegister.create(NeoForgeRegistries.ATTACHMENT_TYPES, MODID);
 
     public static final DeferredHolder<AttachmentType<?>, AttachmentType<Tangibility>> TANGIBILITY =

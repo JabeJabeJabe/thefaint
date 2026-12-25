@@ -13,7 +13,6 @@ import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
 import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
 
 import static net.jabe.thefaint.TheFaint.MODID;
-import static net.jabe.thefaint.attachments.TangibilityAttachment.TANGIBILITY;
 import static net.jabe.thefaint.entity.TheFaintEntities.FAINT_SEAM;
 import static net.jabe.thefaint.world.TheFaintDimension.SKYBOX_RENDERER;
 

@@ -8,7 +8,7 @@ import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.entity.player.Player;
 
-import static net.jabe.thefaint.attachments.TangibilityAttachment.TANGIBILITY;
+import static net.jabe.thefaint.attachments.TheFaintAttachments.TANGIBILITY;
 
 public record Tangibility(int current, int max) {
     public static final int MAX_TANGIBILITY = 300;

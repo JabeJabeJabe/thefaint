@@ -10,7 +10,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Player;
 
-import static net.jabe.thefaint.attachments.TangibilityAttachment.TANGIBILITY;
+import static net.jabe.thefaint.attachments.TheFaintAttachments.TANGIBILITY;
 
 public class TangibilityHUDLayer {
     private static final Identifier FULL_SPRITE = Identifier.withDefaultNamespace("hud/air");
