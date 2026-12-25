@@ -1,6 +1,5 @@
 package net.jabe.thefaint.datagen.world;
 
-import net.jabe.thefaint.client.TheFaintSkyboxRenderer;
 import net.jabe.thefaint.world.TheFaintBiome;
 import net.jabe.thefaint.world.TheFaintDimension;
 import net.minecraft.core.HolderGetter;
@@ -13,7 +12,6 @@ import net.minecraft.util.ARGB;
 import net.minecraft.util.valueproviders.ConstantInt;
 import net.minecraft.world.attribute.*;
 import net.minecraft.world.level.CardinalLighting;
-import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.dimension.DimensionType;
 import net.minecraft.world.level.dimension.LevelStem;
 import net.minecraft.world.level.levelgen.FlatLevelSource;

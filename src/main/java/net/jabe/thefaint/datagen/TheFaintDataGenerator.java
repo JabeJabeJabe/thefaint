@@ -8,6 +8,7 @@ import net.minecraft.core.RegistrySetBuilder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.DataGenerator;
 import net.minecraft.data.PackOutput;
+import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.common.data.DatapackBuiltinEntriesProvider;
@@ -17,7 +18,7 @@ import java.util.Set;
 
 import static net.jabe.thefaint.TheFaint.MODID;
 
-@EventBusSubscriber(modid = MODID)
+@EventBusSubscriber(modid = MODID, value = Dist.CLIENT)
 public class TheFaintDataGenerator {
     public static final RegistrySetBuilder registrySetBuilder = new RegistrySetBuilder()
             .add(Registries.DIMENSION_TYPE, TheFaintDimensionGenerator::bootstrapType)
