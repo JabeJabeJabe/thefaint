@@ -14,10 +14,10 @@ import static net.jabe.thefaint.world.TheFaintDimension.isInTheFaint;
 public class TheFaintTickEvents {
     private static boolean shouldTickDownTangibility(Player player) {
         GameType gameMode = player.gameMode();
+        if (gameMode == null) return false;
         return
                 isInTheFaint(player.level())
-                && gameMode != GameType.CREATIVE
-                && gameMode != GameType.SPECTATOR;
+                && gameMode.isSurvival();
     }
 
     @SubscribeEvent
