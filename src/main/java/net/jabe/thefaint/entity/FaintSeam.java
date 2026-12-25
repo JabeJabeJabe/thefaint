@@ -109,7 +109,7 @@ public class FaintSeam extends Entity {
             for (Player player : serverPlayers) {
                 if (!player.isAlive()) continue;
                 if (player.isOnPortalCooldown()) {
-                    player.setPortalCooldown();
+                    player.setPortalCooldown(5);
                     continue;
                 }
 
@@ -121,7 +121,7 @@ public class FaintSeam extends Entity {
                 if (destinationServerLevel == null) break;
 
                 player.resetFallDistance();
-                player.setPortalCooldown();
+                player.setPortalCooldown(5);
                 player.teleport(new TeleportTransition(destinationServerLevel,
                         teleportDestination.position(), Vec3.ZERO, player.getYRot(), player.getXRot(), TeleportTransition.DO_NOTHING));
             }

@@ -11,5 +11,5 @@ public class TheFaintEntities {
     public static final DeferredRegister.Entities ENTITY_TYPES = DeferredRegister.createEntities(MODID);
 
     public static final DeferredHolder<EntityType<?>, EntityType<FaintSeam>> FAINT_SEAM = ENTITY_TYPES.registerEntityType("faint_seam",
-            FaintSeam::new, MobCategory.MISC, builder -> builder.sized(0.5f, 2f));
+            FaintSeam::new, MobCategory.MISC, builder -> builder.sized(0.6f, 2f));
 }
