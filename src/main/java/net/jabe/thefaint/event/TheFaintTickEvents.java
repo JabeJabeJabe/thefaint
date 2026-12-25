@@ -7,9 +7,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
-import static net.jabe.thefaint.TheFaint.LOGGER;
 import static net.jabe.thefaint.TheFaint.MODID;
-import static net.jabe.thefaint.attachments.TangibilityAttachment.TANGIBILITY;
 import static net.jabe.thefaint.world.TheFaintDimension.isInTheFaint;
 
 @EventBusSubscriber(modid = MODID   )
