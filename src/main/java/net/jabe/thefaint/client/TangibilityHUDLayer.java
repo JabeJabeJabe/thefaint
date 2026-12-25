@@ -17,13 +17,19 @@ public class TangibilityHUDLayer {
     private static final Identifier EMPTY_SPRITE = Identifier.withDefaultNamespace("hud/air_empty");
 
     public static void render(GuiGraphicsExtractor graphics, DeltaTracker tracker) {
-        Player player = Minecraft.getInstance().player;
+        Minecraft minecraft = Minecraft.getInstance();
+        Player player = minecraft.player;
         if (player == null) return;
+
+        Hud hud = minecraft.gui.hud;
+        if (hud.isHidden()) return;
+        if (minecraft.gameMode == null || !minecraft.gameMode.canHurtPlayer()) return;
+
         Tangibility tangibility = player.getData(TANGIBILITY);
+        if (tangibility.current() == tangibility.max()) return;
 
         int fullBubbles = Mth.ceil(tangibility.current() * 10.0F / tangibility.max());
 
-        Hud hud = Minecraft.getInstance().gui.hud;
         int xRight = graphics.guiWidth() / 2 + 91;
         int y = graphics.guiHeight() - hud.rightHeight;
         for (int i = 0; i < 10; i++) {
