@@ -15,7 +15,7 @@ import static net.jabe.thefaint.attachments.TheFaintAttachments.ENTRY_SEAM;
 import static net.jabe.thefaint.world.TheFaintDimension.isInTheFaint;
 
 @EventBusSubscriber(modid = MODID)
-public class TheFaintFlightEvents {
+public class TheFaintFlightAndDataEvents {
     private static final Identifier FLIGHT = Identifier.fromNamespaceAndPath(MODID, "faint_flight");
     private static final AttributeModifier THE_FAINT_FLIGHT = new AttributeModifier(FLIGHT, 1, AttributeModifier.Operation.ADD_VALUE);
 

@@ -2,8 +2,6 @@ package net.jabe.thefaint.event;
 
 import net.jabe.thefaint.attachments.Tangibility;
 import net.jabe.thefaint.components.TheFaintDataComponents;
-import net.jabe.thefaint.entity.FaintSeam;
-import net.jabe.thefaint.item.FaintThreadItem;
 import net.jabe.thefaint.item.TheFaintItems;
 import net.jabe.thefaint.world.FaintSeamData;
 import net.jabe.thefaint.world.SeamEnd;
@@ -35,7 +33,7 @@ import static net.jabe.thefaint.world.TheFaintDimension.isInTheFaint;
 @EventBusSubscriber(modid = MODID   )
 public class TheFaintTickEvents {
 
-    private static boolean shouldTickDownTangibility(Player player) {
+    private static boolean shouldFray(Player player) {
         GameType gameMode = player.gameMode();
         if (gameMode == null) return false;
         return
@@ -113,13 +111,13 @@ public class TheFaintTickEvents {
     @SubscribeEvent
     public static void onPlayerTick(PlayerTickEvent.Post event) {
         if (!(event.getEntity() instanceof ServerPlayer player)) return;
-        if (shouldTickDownTangibility(player)) {
+        if (shouldFray(player)) {
             if (player.getData(TANGIBILITY).current() == 0) {
                 unravel(player);
             }
-            Tangibility.drainPlayer(player, 1);
+            Tangibility.frayPlayer(player, 1);
         } else {
-            Tangibility.recoverPlayer(player, 15);
+            Tangibility.mendPlayer(player, 15);
         }
     }
 }

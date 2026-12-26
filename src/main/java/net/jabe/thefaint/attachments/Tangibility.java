@@ -31,7 +31,7 @@ public record Tangibility(int current, int max) {
         if (changedTangibility(player, tangibility)) player.setData(TANGIBILITY, tangibility);
     }
 
-    public Tangibility recover(int amount) {
+    public Tangibility mend(int amount) {
         int increased = current + amount;
         if (increased >= max) {
             return new Tangibility(max, max);
@@ -40,11 +40,11 @@ public record Tangibility(int current, int max) {
         }
     }
 
-    public static void recoverPlayer(Player player, int amount) {
-        setPlayer(player, player.getData(TANGIBILITY).recover(amount));
+    public static void mendPlayer(Player player, int amount) {
+        setPlayer(player, player.getData(TANGIBILITY).mend(amount));
     }
 
-    public Tangibility drain(int amount) {
+    public Tangibility fray(int amount) {
         int decreased = current - amount;
         if (decreased <= 0) {
             return new Tangibility(0, max);
@@ -53,7 +53,7 @@ public record Tangibility(int current, int max) {
         }
     }
 
-    public static void drainPlayer(Player player, int amount) {
-        setPlayer(player, player.getData(TANGIBILITY).drain(amount));
+    public static void frayPlayer(Player player, int amount) {
+        setPlayer(player, player.getData(TANGIBILITY).fray(amount));
     }
 }
