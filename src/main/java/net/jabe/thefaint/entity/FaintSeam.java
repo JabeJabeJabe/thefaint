@@ -99,13 +99,19 @@ public class FaintSeam extends Entity {
         super.tick();
         if (level() instanceof ServerLevel serverLevel) {
 
-            List<ServerPlayer> serverPlayers = serverLevel.getEntitiesOfClass(ServerPlayer.class, getBoundingBox());
-            if (serverPlayers.isEmpty()) return;
             MinecraftServer server = level().getServer();
-            FaintSeamData data = FaintSeamData.get(level().getServer());
+            if (server == null) return;
+            FaintSeamData data = FaintSeamData.get(server);
             Optional<SeamLink> linkOpt = data.findLink(linkId);
 
-            if (linkOpt.isEmpty()) return;
+            if (linkOpt.isEmpty()) {
+                discard();
+                return;
+            }
+
+            List<ServerPlayer> serverPlayers = serverLevel.getEntitiesOfClass(ServerPlayer.class, getBoundingBox());
+            if (serverPlayers.isEmpty()) return;
+
 
             SeamLink link = linkOpt.get();
 

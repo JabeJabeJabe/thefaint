@@ -39,11 +39,19 @@ public class TheFaintTickEvents {
     private static void unravel(ServerPlayer player) {
         player.resetFallDistance();
 
-        MinecraftServer server = player.level().getServer();
+        ServerLevel serverLevel = player.level();
+        MinecraftServer server = serverLevel.getServer();
         Optional<SeamLink> linkOpt = player.getExistingData(ENTRY_SEAM)
                 .flatMap(id -> FaintSeamData.get(server).findLink(id));
 
         if (linkOpt.isPresent()) {
+            SeamLink seamLink = linkOpt.get();
+
+            if (seamLink.isPending()) {
+                FaintSeamData data = FaintSeamData.get(serverLevel.getServer());
+                data.removeLink(seamLink.id());
+            }
+
             SeamEnd startingSeamEnd = linkOpt.get().forward();
 
             if (!startingSeamEnd.dimension().equals(LEVEL)) {

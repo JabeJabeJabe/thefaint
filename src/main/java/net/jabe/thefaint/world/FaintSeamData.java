@@ -57,4 +57,9 @@ public class FaintSeamData extends SavedData {
     public Optional<SeamLink> findLink(UUID linkId) {
         return Optional.ofNullable(seamLinksMap.get(linkId));
     }
+
+    public void removeLink(UUID linkId) {
+        seamLinksMap.remove(linkId);
+        setDirty();
+    }
 }
