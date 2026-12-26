@@ -1,6 +1,7 @@
 package net.jabe.thefaint.event;
 
 import net.jabe.thefaint.attachments.Tangibility;
+import net.jabe.thefaint.components.TheFaintDataComponents;
 import net.jabe.thefaint.entity.FaintSeam;
 import net.jabe.thefaint.world.FaintSeamData;
 import net.jabe.thefaint.world.SeamEnd;
@@ -21,6 +22,7 @@ import java.util.Optional;
 import static net.jabe.thefaint.TheFaint.MODID;
 import static net.jabe.thefaint.attachments.TheFaintAttachments.ENTRY_SEAM;
 import static net.jabe.thefaint.attachments.TheFaintAttachments.TANGIBILITY;
+import static net.jabe.thefaint.components.TheFaintDataComponents.SEAM_LINK_ID;
 import static net.jabe.thefaint.world.TheFaintDimension.LEVEL;
 import static net.jabe.thefaint.world.TheFaintDimension.isInTheFaint;
 
@@ -50,6 +52,10 @@ public class TheFaintTickEvents {
             if (seamLink.isPending()) {
                 FaintSeamData data = FaintSeamData.get(serverLevel.getServer());
                 data.removeLink(seamLink.id());
+                player.getInventory().clearOrCountMatchingItems(
+                        itemStack ->
+                            itemStack.has(SEAM_LINK_ID) && itemStack.get(TheFaintDataComponents.SEAM_LINK_ID).equals(seamLink.id()),
+                        false, -1, player.inventoryMenu.getCraftSlots());
             }
 
             SeamEnd startingSeamEnd = linkOpt.get().forward();

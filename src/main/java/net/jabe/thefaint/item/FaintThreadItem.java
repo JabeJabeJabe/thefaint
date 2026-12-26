@@ -29,13 +29,13 @@ public class FaintThreadItem extends Item {
     @Override
     public InteractionResult use(Level level, Player player, InteractionHand hand) {
 
-        if (!level.dimensionTypeRegistration().is(THE_FAINT_TYPE)) {
-            //using thread outside the Faint
+        if (!player.getItemInHand(hand).has(TheFaintDataComponents.SEAM_LINK_ID)) {
+            //using thread without a link component
             return InteractionResult.FAIL;
         }
 
-        if (!player.getItemInHand(hand).has(TheFaintDataComponents.SEAM_LINK_ID)) {
-            //using thread without a link component
+        if (!level.dimensionTypeRegistration().is(THE_FAINT_TYPE)) {
+            //using thread outside the Faint
             return InteractionResult.FAIL;
         }
 
@@ -64,6 +64,7 @@ public class FaintThreadItem extends Item {
 
         switch (data.finishPendingLink(linkId, backward)) {
             case MISSING_REGISTRY -> {
+                itemStack.shrink(1);
                 return itemStack; //forward seam ripped, should have been tpd and never get here
             }
             case ALREADY_FINISHED -> {
