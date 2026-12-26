@@ -103,11 +103,9 @@ public class TheFaintTickEvents {
             player.containerMenu.setCarried(createRefund());
         }
     }
-
     private static boolean isThreadOf(ItemStack itemStack, UUID linkId) {
         return itemStack.has(SEAM_LINK_ID) && itemStack.get(TheFaintDataComponents.SEAM_LINK_ID).equals(linkId);
     }
-
     private static ItemStack createRefund() {
         return new ItemStack(Items.ENDER_PEARL, 2); //TODO decide on refund items after recipe set
     }

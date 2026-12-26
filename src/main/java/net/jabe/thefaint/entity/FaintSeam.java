@@ -28,7 +28,10 @@ import static net.jabe.thefaint.attachments.TheFaintAttachments.ENTRY_SEAM;
 import static net.jabe.thefaint.world.TheFaintDimension.isInTheFaint;
 
 public class FaintSeam extends Entity {
+    private static final int MAX_PENDING_TICKS = 5 * 60 * 20; //five minutes
+
     private UUID linkId;
+    private int pendingTicks = 0;
     private static final SeamEnd DEFAULT_ARRIVAL_DESTINATION = new SeamEnd(TheFaintDimension.LEVEL, new Vec3(0, 128, 0));
 
     public FaintSeam(EntityType<?> type, Level level) {
@@ -44,11 +47,13 @@ public class FaintSeam extends Entity {
     @Override
     protected void readAdditionalSaveData(ValueInput valueInput) {
         linkId = valueInput.read("link_id", UUIDUtil.CODEC).orElse(null);
+        pendingTicks = valueInput.getIntOr("pending_ticks", 0);
     }
 
     @Override
     protected void addAdditionalSaveData(ValueOutput valueOutput) {
         valueOutput.storeNullable("link_id", UUIDUtil.CODEC, linkId);
+        valueOutput.putInt("pending_ticks", pendingTicks);
     }
 
     @Override
@@ -94,6 +99,10 @@ public class FaintSeam extends Entity {
         }
     }
 
+    public void discardSeam() {
+        discard();
+    }
+
     @Override
     public void tick() {
         super.tick();
@@ -105,15 +114,22 @@ public class FaintSeam extends Entity {
             Optional<SeamLink> linkOpt = data.findLink(linkId);
 
             if (linkOpt.isEmpty()) {
-                discard();
+                discardSeam();
                 return;
+            }
+            SeamLink link = linkOpt.get();
+
+            if (link.isPending()) {
+                if (pendingTicks >= MAX_PENDING_TICKS) {
+                    data.removeLink(linkId);
+                    discardSeam();
+                    return;
+                }
+                pendingTicks++;
             }
 
             List<ServerPlayer> serverPlayers = serverLevel.getEntitiesOfClass(ServerPlayer.class, getBoundingBox());
             if (serverPlayers.isEmpty()) return;
-
-
-            SeamLink link = linkOpt.get();
 
             for (Player player : serverPlayers) {
                 if (!player.isAlive()) continue;
