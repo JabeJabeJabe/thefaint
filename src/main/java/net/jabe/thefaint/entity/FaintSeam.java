@@ -24,6 +24,9 @@ import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
+import static net.jabe.thefaint.attachments.TheFaintAttachments.ENTRY_SEAM;
+import static net.jabe.thefaint.world.TheFaintDimension.isInTheFaint;
+
 public class FaintSeam extends Entity {
     private UUID linkId;
     private static final SeamEnd DEFAULT_ARRIVAL_DESTINATION = new SeamEnd(TheFaintDimension.LEVEL, new Vec3(0, 128, 0));
@@ -122,6 +125,11 @@ public class FaintSeam extends Entity {
 
                 player.resetFallDistance();
                 player.setPortalCooldown(5);
+
+                if (isInTheFaint(teleportDestination)) {
+                    player.setData(ENTRY_SEAM, link.id());
+                }
+
                 player.teleport(new TeleportTransition(destinationServerLevel,
                         teleportDestination.position(), Vec3.ZERO, player.getYRot(), player.getXRot(), TeleportTransition.DO_NOTHING));
             }

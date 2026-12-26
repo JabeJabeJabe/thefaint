@@ -11,6 +11,8 @@ import net.neoforged.neoforge.common.NeoForgeMod;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 
 import static net.jabe.thefaint.TheFaint.MODID;
+import static net.jabe.thefaint.attachments.TheFaintAttachments.ENTRY_SEAM;
+import static net.jabe.thefaint.world.TheFaintDimension.isInTheFaint;
 
 @EventBusSubscriber(modid = MODID)
 public class TheFaintFlightEvents {
@@ -32,6 +34,8 @@ public class TheFaintFlightEvents {
 
     @SubscribeEvent
     public static void onChangedDimension(PlayerEvent.PlayerChangedDimensionEvent event) {
+        Player player = event.getEntity();
+        if (!isInTheFaint(player.level())) player.removeData(ENTRY_SEAM);
         updateFlight(event.getEntity());
     }
 
@@ -43,6 +47,7 @@ public class TheFaintFlightEvents {
 
     @SubscribeEvent
     public static void onRespawn(PlayerEvent.PlayerRespawnEvent event) {
+        event.getEntity().removeData(ENTRY_SEAM);
         updateFlight(event.getEntity());
     }
 }

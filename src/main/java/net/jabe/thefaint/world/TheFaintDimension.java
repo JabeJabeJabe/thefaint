@@ -21,4 +21,7 @@ public class TheFaintDimension {
     public static boolean isInTheFaint(Level level) {
         return level.dimension().equals(LEVEL);
     }
+    public static boolean isInTheFaint(SeamEnd seamEnd) {
+        return seamEnd.dimension().equals(LEVEL);
+    }
 }
