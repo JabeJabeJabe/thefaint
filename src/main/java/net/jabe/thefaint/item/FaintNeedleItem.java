@@ -52,7 +52,7 @@ public class FaintNeedleItem extends Item {
         if (!(level instanceof ServerLevel serverLevel) || !(entity instanceof Player player)) return itemStack;
 
         Vec3 spawnPosition = SeamEnd.getSpawnPosition(player);
-        if (isInGuardBox(level, TheFaintEntities.FAINT_SEAM.get().getSpawnAABB(SeamEnd.getSpawnPosition(player)))) {
+        if (isInGuardBox(level, TheFaintEntities.FAINT_SEAM.get().getSpawnAABB(spawnPosition))) {
             //finish needle thread in the guard box
             return itemStack;
         }
