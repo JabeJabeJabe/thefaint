@@ -32,8 +32,11 @@ import static net.jabe.thefaint.world.TheFaintDimension.isInTheFaint;
 
 @EventBusSubscriber(modid = MODID   )
 public class TheFaintTickEvents {
+    public static final int FRAY_PER_TICK = 1;
+    public static final int MEND_PER_TICK = 15;
 
-    private static boolean shouldFray(Player player) {
+
+    public static boolean shouldFray(Player player) {
         GameType gameMode = player.gameMode();
         if (gameMode == null) return false;
         return
@@ -115,9 +118,9 @@ public class TheFaintTickEvents {
             if (player.getData(TANGIBILITY).current() == 0) {
                 unravel(player);
             }
-            Tangibility.frayPlayer(player, 1);
+            Tangibility.frayPlayer(player, FRAY_PER_TICK);
         } else {
-            Tangibility.mendPlayer(player, 15);
+            Tangibility.mendPlayer(player, MEND_PER_TICK);
         }
     }
 }
