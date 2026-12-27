@@ -5,10 +5,12 @@ import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
+import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 
 import static net.jabe.thefaint.TheFaint.LOGGER;
 import static net.jabe.thefaint.TheFaint.MODID;
 import static net.jabe.thefaint.attachments.Tangibility.MAX_TANGIBILITY;
+import static net.jabe.thefaint.attachments.TheFaintAttachments.TANGIBILITY;
 import static net.jabe.thefaint.event.TheFaintTickEvents.shouldFray;
 
 @EventBusSubscriber(modid = MODID)
@@ -19,13 +21,22 @@ public class TheFaintDamageEvents {
     //                          20 damage (all hearts)  = 150 tangibility (5 bubbles)
     //                       => 98 damage               = 300 tangibility (all bubbles)
 
-
     @SubscribeEvent
     public static void onPreDamageEvent(LivingDamageEvent.Pre event) {
         if (event.getEntity() instanceof ServerPlayer player
-            && shouldFray(player)) {
+                && shouldFray(player)) {
             Tangibility.frayPlayer(player, frayFromDamage(event.getNewDamage()));
             event.setNewDamage(0f);
+        }
+    }
+
+    @SubscribeEvent
+    public static void onLivingDeathEvent(LivingDeathEvent event) {
+        if (event.getEntity() instanceof ServerPlayer player
+                && shouldFray(player)) {
+            player.setHealth(1f);
+            event.setCanceled(true);
+            Tangibility.frayPlayer(player, player.getData(TANGIBILITY).current() + 1);
         }
     }
 
