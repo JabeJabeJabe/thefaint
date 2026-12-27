@@ -25,6 +25,7 @@ import java.util.Optional;
 import java.util.UUID;
 
 import static net.jabe.thefaint.attachments.TheFaintAttachments.ENTRY_SEAM;
+import static net.jabe.thefaint.world.TheFaintDimension.DEFAULT_ARRIVAL_SEAM;
 import static net.jabe.thefaint.world.TheFaintDimension.isInTheFaint;
 
 public class FaintSeam extends Entity {
@@ -32,7 +33,6 @@ public class FaintSeam extends Entity {
 
     private UUID linkId;
     private int pendingTicks = 0;
-    private static final SeamEnd DEFAULT_ARRIVAL_DESTINATION = new SeamEnd(TheFaintDimension.LEVEL, new Vec3(0, 128, 0));
 
     public FaintSeam(EntityType<?> type, Level level) {
         super(type, level);
@@ -83,7 +83,7 @@ public class FaintSeam extends Entity {
         switch (type) {
             case FORWARD -> {
                 if (link.creator().equals(playerUUID) && link.backwardOpt().isEmpty()) {
-                    return Optional.of(DEFAULT_ARRIVAL_DESTINATION);
+                    return Optional.of(DEFAULT_ARRIVAL_SEAM);
                 }
                 return link.backwardOpt();
             }

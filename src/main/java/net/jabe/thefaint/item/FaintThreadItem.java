@@ -20,6 +20,7 @@ import net.minecraft.world.phys.Vec3;
 import java.util.UUID;
 
 import static net.jabe.thefaint.world.TheFaintDimension.THE_FAINT_TYPE;
+import static net.jabe.thefaint.world.TheFaintDimension.isInGuardBox;
 
 public class FaintThreadItem extends Item {
     public FaintThreadItem(Properties properties) {
@@ -36,6 +37,11 @@ public class FaintThreadItem extends Item {
 
         if (!level.dimensionTypeRegistration().is(THE_FAINT_TYPE)) {
             //using thread outside the Faint
+            return InteractionResult.FAIL;
+        }
+
+        if (isInGuardBox(level, TheFaintEntities.FAINT_SEAM.get().getSpawnAABB(SeamEnd.getSpawnPosition(player)))) {
+            //using thread in the guard box
             return InteractionResult.FAIL;
         }
 
@@ -57,6 +63,11 @@ public class FaintThreadItem extends Item {
         if (!(level instanceof ServerLevel serverLevel) || !(entity instanceof Player player)) return itemStack;
 
         Vec3 spawnPosition = SeamEnd.getSpawnPosition(player);
+
+        if (isInGuardBox(level, TheFaintEntities.FAINT_SEAM.get().getSpawnAABB(spawnPosition))) {
+            //finish using thread in the guard box
+            return itemStack;
+        }
 
         SeamEnd backward = new SeamEnd(level.dimension(), spawnPosition);
         FaintSeamData data = FaintSeamData.get(serverLevel.getServer());

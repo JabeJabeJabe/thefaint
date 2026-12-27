@@ -18,6 +18,8 @@ import net.minecraft.world.item.ItemUtils;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 
+import static net.jabe.thefaint.world.TheFaintDimension.isInGuardBox;
+
 
 public class FaintNeedleItem extends Item {
     public FaintNeedleItem(Properties properties) {
@@ -26,6 +28,12 @@ public class FaintNeedleItem extends Item {
 
     @Override
     public InteractionResult use(Level level, Player player, InteractionHand hand) {
+
+        if (isInGuardBox(level, TheFaintEntities.FAINT_SEAM.get().getSpawnAABB(SeamEnd.getSpawnPosition(player)))) {
+            //using needle in the guard box
+            return InteractionResult.FAIL;
+        }
+
         return ItemUtils.startUsingInstantly(level, player, hand);
     }
 
@@ -44,6 +52,10 @@ public class FaintNeedleItem extends Item {
         if (!(level instanceof ServerLevel serverLevel) || !(entity instanceof Player player)) return itemStack;
 
         Vec3 spawnPosition = SeamEnd.getSpawnPosition(player);
+        if (isInGuardBox(level, TheFaintEntities.FAINT_SEAM.get().getSpawnAABB(SeamEnd.getSpawnPosition(player)))) {
+            //finish needle thread in the guard box
+            return itemStack;
+        }
 
         FaintSeamData data = FaintSeamData.get(serverLevel.getServer());
         SeamEnd forward = new SeamEnd(level.dimension(), spawnPosition);
