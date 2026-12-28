@@ -18,6 +18,8 @@ import net.minecraft.world.item.ItemUtils;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 
+import java.util.Optional;
+
 import static net.jabe.thefaint.world.TheFaintDimension.isInGuardBox;
 
 
@@ -59,7 +61,7 @@ public class FaintNeedleItem extends Item {
 
         FaintSeamData data = FaintSeamData.get(serverLevel.getServer());
         SeamEnd forward = new SeamEnd(level.dimension(), spawnPosition);
-        SeamLink seamLink = data.createPendingLink(entity.getUUID(), forward);
+        SeamLink seamLink = data.createPendingLink(entity.getUUID(), forward, Optional.ofNullable(itemStack.getCustomName()));
 
         FaintSeam.spawn(serverLevel, spawnPosition, seamLink.id());
 

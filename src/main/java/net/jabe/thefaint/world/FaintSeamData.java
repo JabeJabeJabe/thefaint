@@ -2,6 +2,7 @@ package net.jabe.thefaint.world;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.level.saveddata.SavedData;
@@ -32,9 +33,9 @@ public class FaintSeamData extends SavedData {
         return server.getDataStorage().computeIfAbsent(TYPE);
     }
 
-    public SeamLink createPendingLink(UUID creatorId, SeamEnd forward) {
+    public SeamLink createPendingLink(UUID creatorId, SeamEnd forward, Optional<Component> name) {
         UUID id = UUID.randomUUID();
-        SeamLink link = new SeamLink(id, forward, Optional.empty(), creatorId);
+        SeamLink link = new SeamLink(id, forward, Optional.empty(), creatorId, name);
         seamLinksMap.put(id, link);
         setDirty();
         return link;
@@ -47,7 +48,7 @@ public class FaintSeamData extends SavedData {
         }
         SeamLink oldLink = linkOpt.get();
         if (oldLink.isPending()) {
-            seamLinksMap.put(linkId, new SeamLink(oldLink.id(), oldLink.forward(), Optional.of(backward), oldLink.creator()));
+            seamLinksMap.put(linkId, new SeamLink(oldLink.id(), oldLink.forward(), Optional.of(backward), oldLink.creator(), oldLink.name()));
             setDirty();
             return SeamLink.LINK_FINISH_PENDING_RESULT.SUCCESS;
         }

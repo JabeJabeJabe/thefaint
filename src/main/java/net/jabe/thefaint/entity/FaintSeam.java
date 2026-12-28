@@ -3,7 +3,6 @@ package net.jabe.thefaint.entity;
 import net.jabe.thefaint.world.FaintSeamData;
 import net.jabe.thefaint.world.SeamEnd;
 import net.jabe.thefaint.world.SeamLink;
-import net.jabe.thefaint.world.TheFaintDimension;
 import net.minecraft.core.UUIDUtil;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.MinecraftServer;
@@ -68,6 +67,14 @@ public class FaintSeam extends Entity {
         FaintSeam seam = new FaintSeam(TheFaintEntities.FAINT_SEAM.get(), level);
         seam.linkId = linkId;
         seam.setPos(position);
+
+        MinecraftServer server = level.getServer();
+        FaintSeamData data = FaintSeamData.get(server);
+        data.findLink(linkId).flatMap(SeamLink::name).ifPresent(name -> {
+            seam.setCustomName(name);
+            seam.setCustomNameVisible(true);
+        });
+        
         level.addFreshEntity(seam);
     }
 
