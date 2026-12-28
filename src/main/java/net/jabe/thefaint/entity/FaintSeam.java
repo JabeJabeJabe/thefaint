@@ -1,5 +1,6 @@
 package net.jabe.thefaint.entity;
 
+import net.jabe.thefaint.item.TheFaintItems;
 import net.jabe.thefaint.world.FaintSeamData;
 import net.jabe.thefaint.world.SeamEnd;
 import net.jabe.thefaint.world.SeamLink;
@@ -8,6 +9,8 @@ import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
@@ -163,6 +166,36 @@ public class FaintSeam extends Entity {
                         teleportDestination.position(), Vec3.ZERO, player.getYRot(), player.getXRot(), TeleportTransition.DO_NOTHING));
             }
         }
+    }
+
+    @Override
+    public InteractionResult interact(Player player, InteractionHand hand, Vec3 location) {
+        if (!player.getItemInHand(hand).is(TheFaintItems.SEAM_RIPPER)) {
+            return super.interact(player, hand, location);
+        }
+        Level level = player.level();
+        if (!level.isClientSide()) {
+            MinecraftServer server = level.getServer();
+            if (!(server == null)) {
+                FaintSeamData.get(level.getServer()).removeLink(linkId);
+            }
+        }
+        return InteractionResult.SUCCESS;
+    }
+
+    @Override
+    public boolean isPickable() {
+        return true;
+    }
+
+    @Override
+    public boolean isAttackable() {
+        return false;
+    }
+
+    @Override
+    public boolean canBeHitByProjectile() {
+        return false;
     }
 
     private enum TYPE {
